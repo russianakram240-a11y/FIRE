@@ -372,3 +372,48 @@ footer {
         padding: 20px;
     }
 }
+/* FIRE ZONE - Neon Header */
+
+.main-header {
+    position: relative;
+    text-align: center;
+    padding: 55px 20px 35px;
+    background: linear-gradient(135deg, #041426, #082d50, #041426);
+    border-bottom: 1px solid rgba(53, 220, 255, 0.4);
+    overflow: hidden;
+}
+
+.logo {
+    font-size: clamp(35px, 7vw, 58px);
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #087bdb, 0 0 28px #35dcff;
+}
+
+.logo span {
+    color: #35dcff;
+    text-shadow: 0 0 12px #35dcff, 0 0 25px #087bdb;
+}
+
+.header-description {
+    margin-top: 14px;
+    color: #b5f3ff;
+    font-size: 17px;
+}
+
+.header-line {
+    width: 120px;
+    height: 3px;
+    margin: 22px auto;
+    background: #35dcff;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #35dcff;
+}
+
+.main-header .app-version,
+.main-header .app-update {
+    color: #a9d9ed;
+    font-size: 13px;
+    margin: 6px;
+}

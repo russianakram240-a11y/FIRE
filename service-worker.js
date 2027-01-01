@@ -1,4 +1,4 @@
-const CACHE_NAME = "fire-zone-v3";
+const CACHE_NAME = "fire-zone-v1";
 
 const FILES = [
     "./",

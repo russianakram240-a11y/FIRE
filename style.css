@@ -205,19 +205,7 @@ footer {
     margin: 14px 0;
 }
 
-/* FIRE ZONE - إطار الزليج الكامل */
-.leak-card {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border: none !important;
-    border-radius: 20px;
-    padding: 28px;
-    background-image: url("./zellige.svg");
-    background-size: 200px 200px;
-    background-repeat: repeat;
-    box-shadow: 0 0 15px #168fc5;
-}
+
 
 /* مساحة زرقاء وسط الزليج */
 .leak-card::before {

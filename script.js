@@ -1,18 +1,30 @@
-// ================================
-// FIRE ZONE - Main JavaScript
-// ================================
+// FIRE ZONE - Automatic Leaks System
 
-// بيانات التسريبات
-const leaks = [
-    {
-        title: "تسريب سكن جديد 🔥",
-        description: "سكن جديد متوقع في Free Fire. تابع FIRE ZONE لمعرفة آخر التسريبات والأخبار.",
-        image: "https://raw.githubusercontent.com/russianakram240-a11y/FIRE/main/new-skin.jpg"
-    }
-];
-
-// عرض التسريبات
 const container = document.getElementById("leaks-container");
+
+let leaks = [];
+
+async function loadLeaks() {
+    try {
+        const response = await fetch("./leaks.json?t=" + Date.now());
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل التسريبات");
+        }
+
+        const newLeaks = await response.json();
+
+        if (!Array.isArray(newLeaks)) {
+            throw new Error("صيغة ملف التسريبات غير صحيحة");
+        }
+
+        leaks = newLeaks;
+        displayLeaks();
+
+    } catch (error) {
+        console.error("FIRE ZONE:", error);
+    }
+}
 
 function displayLeaks() {
     if (!container) return;
@@ -23,20 +35,26 @@ function displayLeaks() {
         const card = document.createElement("article");
         card.className = "leak-card";
 
-        card.innerHTML = `
-            <img src="${leak.image}" alt="${leak.title}">
-            <h3>${leak.title}</h3>
-            <p>${leak.description}</p>
-            <button class="read-more" onclick="showDetails(${index})">
-                اقرأ المزيد
-            </button>
-        `;
+        const image = document.createElement("img");
+        image.src = leak.image;
+        image.alt = leak.title;
 
+        const title = document.createElement("h3");
+        title.textContent = leak.title;
+
+        const description = document.createElement("p");
+        description.textContent = leak.description;
+
+        const button = document.createElement("button");
+        button.className = "read-more";
+        button.textContent = "اقرأ المزيد";
+        button.addEventListener("click", () => showDetails(index));
+
+        card.append(image, title, description, button);
         container.appendChild(card);
     });
 }
 
-// تفاصيل التسريب
 function showDetails(index) {
     const leak = leaks[index];
     if (!leak) return;
@@ -52,50 +70,57 @@ function showDetails(index) {
 
     if (title) title.textContent = leak.title;
     if (description) description.textContent = leak.description;
+
     if (image) {
         image.src = leak.image;
         image.alt = leak.title;
     }
 }
 
-// إغلاق نافذة التفاصيل
 function closeDetails() {
     const modal = document.querySelector(".details-modal");
     if (modal) modal.style.display = "none";
 }
 
-// البحث
 function searchLeaks() {
-    const searchInput = document.getElementById("searchInput");
-    if (!searchInput || !container) return;
+    const input = document.getElementById("searchInput");
+    if (!input || !container) return;
 
-    const value = searchInput.value.trim().toLowerCase();
+    const query = input.value.trim().toLowerCase();
 
-    const filtered = leaks.filter(leak =>
-        leak.title.toLowerCase().includes(value) ||
-        leak.description.toLowerCase().includes(value)
+    const results = leaks.filter(leak =>
+        leak.title.toLowerCase().includes(query) ||
+        leak.description.toLowerCase().includes(query)
     );
 
     container.innerHTML = "";
 
-    filtered.forEach((leak, index) => {
+    results.forEach(leak => {
+        const index = leaks.indexOf(leak);
         const card = document.createElement("article");
         card.className = "leak-card";
 
-        card.innerHTML = `
-            <img src="${leak.image}" alt="${leak.title}">
-            <h3>${leak.title}</h3>
-            <p>${leak.description}</p>
-            <button class="read-more" onclick="showDetails(${leaks.indexOf(leak)})">
-                اقرأ المزيد
-            </button>
-        `;
+        const image = document.createElement("img");
+        image.src = leak.image;
+        image.alt = leak.title;
 
+        const title = document.createElement("h3");
+        title.textContent = leak.title;
+
+        const description = document.createElement("p");
+        description.textContent = leak.description;
+
+        const button = document.createElement("button");
+        button.className = "read-more";
+        button.textContent = "اقرأ المزيد";
+        button.addEventListener("click", () => showDetails(index));
+
+        card.append(image, title, description, button);
         container.appendChild(card);
     });
 
-    if (filtered.length === 0) {
-        container.innerHTML = "<p>لا توجد نتائج مطابقة.</p>";
+    if (results.length === 0) {
+        container.textContent = "لا توجد نتائج مطابقة.";
     }
 }
 
@@ -108,17 +133,16 @@ document.addEventListener("click", event => {
     }
 });
 
-// زر تحديث الصفحة
+// تحديث الصفحة
 const refreshBtn = document.getElementById("refreshBtn");
 
 if (refreshBtn) {
-    refreshBtn.addEventListener("click", () => {
-        location.reload();
-    });
+    refreshBtn.addEventListener("click", loadLeaks);
 }
 
-// زر تثبيت التطبيق
+// تثبيت التطبيق
 let deferredPrompt;
+
 const installBtn = document.getElementById("installBtn");
 
 if (installBtn) {
@@ -128,6 +152,11 @@ if (installBtn) {
         event.preventDefault();
         deferredPrompt = event;
         installBtn.style.display = "inline-block";
+    });
+
+    installBtn.addEventListener("appinstalled", () => {
+        installBtn.style.display = "none";
+        deferredPrompt = null;
     });
 
     installBtn.addEventListener("click", async () => {
@@ -141,17 +170,18 @@ if (installBtn) {
     });
 }
 
-// تسجيل Service Worker
+// Service Worker
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         navigator.serviceWorker.register("./service-worker.js")
-            .catch(error => {
-                console.error("Service Worker Error:", error);
-            });
+            .catch(error => console.error(error));
     });
 }
 
-// تشغيل الموقع
-displayLeaks();
+// تحميل التسريبات عند فتح الموقع
+loadLeaks();
 
-console.log("FIRE ZONE is ready 🔥");
+// فحص التسريبات الجديدة كل دقيقة
+setInterval(loadLeaks, 60000);
+
+console.log("FIRE ZONE Automatic System 🔥");

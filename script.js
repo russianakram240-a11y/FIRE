@@ -2,7 +2,7 @@ const leaks = [
 {
     title: "تسريب سكن جديد 🔥",
     description: "سكن جديد متوقع في Free Fire. تابع FIRE ZONE لمعرفة المزيد.",
-    image: "./new-skin.jpg"
+    image: "https://raw.githubusercontent.com/russianakram240-a11y/FIRE/main/new-skin.jpg"image: "https://raw.githubusercontent.com/russianakram240-a11y/FIRE/main/new-skin.jpg"
 }
    
    

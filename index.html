@@ -1,31 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-    <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#ff0000">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>FIRE ZONE | تسريبات فري فاير</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+
+    <meta name="theme-color" content="#ff0000">
 </head>
-<div id="detailsModal" class="details-modal">
-    <div class="modal-content">
-        <button class="close-modal" onclick="closeDetails()">×</button>
 
-        <img class="modal-image" src="" alt="صورة التسريب">
-
-        <h2 class="modal-title"></h2>
-
-        <p class="modal-description"></p>
-    </div>
-</div>
-<a
-    href="https://youtube.com/channel/UCPkcQX2WslzKiCCFwW5nSpA"
-    target="_blank"
-    class="youtube-subscribe"
->
-    ▶ اشترك في قناتي
-</a>
 <body>
 
     <header>
@@ -43,32 +30,58 @@
     </nav>
 
     <main>
-        <h2>💎 أحدث التسريبات</h2>
-        <div id="leaks-container"></div>
-        <div class="search-box">
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="ابحث عن تسريب..."
-    >
-    <button onclick="searchLeaks()">بحث 🔍</button>
-    <button id="installBtn" style="display:none;">
-    📲 تثبيت FIRE ZONE
-</button>
-<button id="refreshBtn" onclick="location.reload()">
-    🔄 تحديث التطبيق
-</button>
-</div>
 
-        <section id="leaks-container">
-            <!-- بطاقات التسريبات ستظهر هنا -->
-        </section>
+        <h2>💎 أحدث التسريبات</h2>
+
+        <div id="leaks-container"></div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="ابحث عن تسريب..."
+            >
+
+            <button onclick="searchLeaks()">بحث 🔍</button>
+
+            <button id="installBtn" style="display:none;">
+                📲 تثبيت FIRE ZONE
+            </button>
+
+            <button id="refreshBtn" onclick="location.reload()">
+                🔄 تحديث التطبيق
+            </button>
+        </div>
+
     </main>
+
+    <a
+        href="https://youtube.com/channel/UCPkcQX2WslzKiCCFwW5nSpA"
+        target="_blank"
+        class="youtube-subscribe"
+    >
+        ▶ اشترك في قناتي
+    </a>
+
+    <div id="detailsModal" class="details-modal">
+        <div class="modal-content">
+
+            <button class="close-modal" onclick="closeDetails()">×</button>
+
+            <img class="modal-image" src="" alt="صورة التسريب">
+
+            <h2 class="modal-title"></h2>
+
+            <p class="modal-description"></p>
+
+        </div>
+    </div>
 
     <footer>
         <p>FIRE ZONE 🇩🇿 | جميع الحقوق محفوظة</p>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>

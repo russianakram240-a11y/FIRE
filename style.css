@@ -334,3 +334,16 @@ footer {
     background: #cc0000;
     transform: scale(1.05);
 }
+#installBtn {
+    display: block;
+    margin: 20px auto;
+    padding: 14px 28px;
+    background: #ff0000;
+    color: white;
+    border: 2px solid #ff7777;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff0000;
+}

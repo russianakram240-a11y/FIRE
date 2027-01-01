@@ -82,3 +82,37 @@ function searchLeaks() {
             : "none";
     });
 }
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("FIRE ZONE جاهز للتثبيت"))
+            .catch(error => console.error("خطأ:", error));
+    });
+}
+let deferredInstallPrompt;
+
+const installButton = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+
+    if (installButton) {
+        installButton.style.display = "block";
+    }
+});
+
+if (installButton) {
+    installButton.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) {
+            alert("يمكنك تثبيت FIRE ZONE من قائمة المتصفح ثم اختيار إضافة إلى الشاشة الرئيسية.");
+            return;
+        }
+
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+
+        deferredInstallPrompt = null;
+        installButton.style.display = "none";
+    });
+}

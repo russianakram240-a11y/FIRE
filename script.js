@@ -1,103 +1,157 @@
+// ================================
+// FIRE ZONE - Main JavaScript
+// ================================
+
+// بيانات التسريبات
 const leaks = [
     {
         title: "تسريب سكن جديد 🔥",
-        description: "سكن جديد متوقع في Free Fire. تابع FIRE ZONE لمعرفة المزيد.",
+        description: "سكن جديد متوقع في Free Fire. تابع FIRE ZONE لمعرفة آخر التسريبات والأخبار.",
         image: "https://raw.githubusercontent.com/russianakram240-a11y/FIRE/main/new-skin.jpg"
     }
 ];
 
+// عرض التسريبات
 const container = document.getElementById("leaks-container");
 
-leaks.forEach(leak => {
-    const card = document.createElement("article");
+function displayLeaks() {
+    if (!container) return;
 
-    card.className = "leak-card";
+    container.innerHTML = "";
 
-    card.innerHTML = `
-        <img src="${leak.image}" alt="${leak.title}">
-        <h3>${leak.title}</h3>
-        <p>${leak.description}</p>
-        <button class="read-more" onclick="showDetails(this)">
-            اقرأ المزيد
-        </button>
-    `;
+    leaks.forEach((leak, index) => {
+        const card = document.createElement("article");
+        card.className = "leak-card";
 
-    container.appendChild(card);
-});
+        card.innerHTML = `
+            <img src="${leak.image}" alt="${leak.title}">
+            <h3>${leak.title}</h3>
+            <p>${leak.description}</p>
+            <button class="read-more" onclick="showDetails(${index})">
+                اقرأ المزيد
+            </button>
+        `;
 
-function showDetails(button) {
-    const card = button.closest(".leak-card");
-    const title = card.querySelector("h3").textContent;
-    const description = card.querySelector("p").textContent;
-    const image = card.querySelector("img").src;
-
-    const modal = document.getElementById("detailsModal");
-
-    if (!modal) {
-        alert("النافذة المنبثقة غير موجودة في HTML");
-        return;
-    }
-
-    modal.querySelector(".modal-title").textContent = title;
-    modal.querySelector(".modal-description").textContent = description;
-    modal.querySelector(".modal-image").src = image;
-
-    modal.style.display = "flex";
-}
-
-function closeDetails() {
-    document.getElementById("detailsModal").style.display = "none";
-}
-
-function searchLeaks() {
-    const search = document
-        .getElementById("searchInput")
-        .value.trim()
-        .toLowerCase();
-
-    const cards = document.querySelectorAll(".leak-card");
-
-    cards.forEach(card => {
-        const title = card.querySelector("h3").textContent.toLowerCase();
-        const description = card.querySelector("p").textContent.toLowerCase();
-
-        card.style.display =
-            title.includes(search) || description.includes(search)
-            ? "block"
-            : "none";
+        container.appendChild(card);
     });
 }
+
+// تفاصيل التسريب
+function showDetails(index) {
+    const leak = leaks[index];
+    if (!leak) return;
+
+    const modal = document.querySelector(".details-modal");
+    if (!modal) return;
+
+    modal.style.display = "flex";
+
+    const title = modal.querySelector(".modal-title");
+    const description = modal.querySelector(".modal-description");
+    const image = modal.querySelector(".modal-image");
+
+    if (title) title.textContent = leak.title;
+    if (description) description.textContent = leak.description;
+    if (image) {
+        image.src = leak.image;
+        image.alt = leak.title;
+    }
+}
+
+// إغلاق نافذة التفاصيل
+function closeDetails() {
+    const modal = document.querySelector(".details-modal");
+    if (modal) modal.style.display = "none";
+}
+
+// البحث
+function searchLeaks() {
+    const searchInput = document.getElementById("searchInput");
+    if (!searchInput || !container) return;
+
+    const value = searchInput.value.trim().toLowerCase();
+
+    const filtered = leaks.filter(leak =>
+        leak.title.toLowerCase().includes(value) ||
+        leak.description.toLowerCase().includes(value)
+    );
+
+    container.innerHTML = "";
+
+    filtered.forEach((leak, index) => {
+        const card = document.createElement("article");
+        card.className = "leak-card";
+
+        card.innerHTML = `
+            <img src="${leak.image}" alt="${leak.title}">
+            <h3>${leak.title}</h3>
+            <p>${leak.description}</p>
+            <button class="read-more" onclick="showDetails(${leaks.indexOf(leak)})">
+                اقرأ المزيد
+            </button>
+        `;
+
+        container.appendChild(card);
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = "<p>لا توجد نتائج مطابقة.</p>";
+    }
+}
+
+// إغلاق النافذة عند الضغط خارجها
+document.addEventListener("click", event => {
+    const modal = document.querySelector(".details-modal");
+
+    if (modal && event.target === modal) {
+        closeDetails();
+    }
+});
+
+// زر تحديث الصفحة
+const refreshBtn = document.getElementById("refreshBtn");
+
+if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => {
+        location.reload();
+    });
+}
+
+// زر تثبيت التطبيق
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+if (installBtn) {
+    installBtn.style.display = "none";
+
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredPrompt = event;
+        installBtn.style.display = "inline-block";
+    });
+
+    installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+    });
+}
+
+// تسجيل Service Worker
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         navigator.serviceWorker.register("./service-worker.js")
-            .then(() => console.log("FIRE ZONE جاهز للتثبيت"))
-            .catch(error => console.error("خطأ:", error));
+            .catch(error => {
+                console.error("Service Worker Error:", error);
+            });
     });
 }
-let deferredInstallPrompt;
 
-const installButton = document.getElementById("installBtn");
+// تشغيل الموقع
+displayLeaks();
 
-window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-
-    if (installButton) {
-        installButton.style.display = "block";
-    }
-});
-
-if (installButton) {
-    installButton.addEventListener("click", async () => {
-        if (!deferredInstallPrompt) {
-            alert("يمكنك تثبيت FIRE ZONE من قائمة المتصفح ثم اختيار إضافة إلى الشاشة الرئيسية.");
-            return;
-        }
-
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-
-        deferredInstallPrompt = null;
-        installButton.style.display = "none";
-    });
-}
+console.log("FIRE ZONE is ready 🔥");

@@ -347,3 +347,28 @@ footer {
     cursor: pointer;
     box-shadow: 0 0 15px #ff0000;
 }
+#refreshBtn {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: #ff0000;
+    color: white;
+    border: 2px solid #ff7777;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.app-version {
+    color: #ff0000;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px;
+}
+.app-update {
+    color: #ffffff;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.8;
+}

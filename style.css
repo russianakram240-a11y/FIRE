@@ -1,0 +1,336 @@
+/* FIRE ZONE - Algerian Zellige Design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #041a35;
+    color: white;
+}
+
+/* الرأس */
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #06376d, #087bb9);
+    border-bottom: 4px solid #38d5ff;
+}
+
+header h1 {
+    font-size: 38px;
+    color: white;
+    text-shadow: 0 0 15px #00bfff;
+}
+
+header p {
+    margin-top: 12px;
+    color: #b9efff;
+}
+
+/* القائمة */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 18px;
+    background: #08294c;
+}
+
+nav a {
+    color: #a9eaff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* المحتوى */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+main h2 {
+    text-align: center;
+    color: #65dfff;
+    margin-bottom: 25px;
+}
+
+/* البحث */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 2px solid #50cfff;
+    border-radius: 12px;
+    background: #08294c;
+    color: white;
+    font-size: 16px;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background: #087dbb;
+    color: white;
+    border: 2px solid #66dfff;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* شبكة البطاقات */
+#leaks-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+/* بطاقة التسريب */
+.leak-card {
+    position: relative;
+    overflow: hidden;
+    padding: 12px;
+    border: 3px solid #43d5ff;
+    border-radius: 18px;
+    background: #082e59;
+    box-shadow: 0 0 14px #087dbb;
+}
+
+/* زخرفة زليج في الزوايا */
+.leak-card::before,
+.leak-card::after {
+    content: "✥ ❖ ✥";
+    position: absolute;
+    z-index: 2;
+    color: #ffffff;
+    background: #087eb5;
+    border: 1px solid #8deaff;
+    padding: 5px;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.leak-card::before {
+    top: 0;
+    right: 0;
+    border-radius: 0 0 0 12px;
+}
+
+.leak-card::after {
+    bottom: 0;
+    left: 0;
+    border-radius: 0 12px 0 0;
+}
+
+.leak-card img {
+    width: 100%;
+    display: block;
+    border: 3px solid #8deaff;
+    border-radius: 12px;
+}
+
+.leak-card h3 {
+    color: #8deaff;
+    text-align: center;
+    margin: 14px 0;
+}
+
+.leak-card p {
+    color: white;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* أسفل التطبيق */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    background: #07518b;
+    border-top: 4px solid #38d5ff;
+}
+/* إطار الزليج الجزائري الأصلي */
+.leak-card {
+    border: 14px solid transparent !important;
+    border-radius: 18px;
+
+    background-image:
+        url("./zellige.svg"),
+        linear-gradient(145deg, #073c75, #061b3a);
+
+    background-size:
+        75px 75px,
+        auto;
+
+    background-repeat:
+        repeat,
+        no-repeat;
+
+    background-origin: border-box;
+    background-clip: border-box, padding-box;
+
+    padding: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* إلغاء الزخارف القديمة */
+.leak-card::before,
+.leak-card::after {
+    display: none !important;
+}
+
+/* الصور */
+.leak-card img {
+    width: 100%;
+    display: block;
+    border: 2px solid #55d8ff;
+    border-radius: 10px;
+}
+
+/* النصوص */
+.leak-card h3 {
+    color: #8deaff;
+    text-align: center;
+    margin: 14px 0;
+}
+
+/* FIRE ZONE - إطار الزليج الكامل */
+.leak-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: none !important;
+    border-radius: 20px;
+    padding: 28px;
+    background-image: url("./zellige.svg");
+    background-size: 200px 200px;
+    background-repeat: repeat;
+    box-shadow: 0 0 15px #168fc5;
+}
+
+/* مساحة زرقاء وسط الزليج */
+.leak-card::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    z-index: -1;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #073c75,
+        #061b3a
+    );
+}
+
+/* إبقاء النصوص والصور فوق الخلفية */
+.leak-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.leak-card::after {
+    display: none !important;
+}
+.read-more {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: 2px solid #8deaff;
+    border-radius: 10px;
+    background: #087dbb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.read-more:hover {
+    background: #35c9f5;
+    color: #061b3a;
+}
+.details-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 25px;
+    border: 5px solid #19b9dc;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #073c75, #061b3a);
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 25px #168fc5;
+}
+
+.modal-image {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.modal-title {
+    color: #8deaff;
+}
+
+.modal-description {
+    line-height: 1.8;
+}
+
+.close-modal {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    background: #087dbb;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+.leak-card h3,
+.leak-card p {
+    color: #ff0000;
+}
+.youtube-subscribe {
+    display: block;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 14px 28px;
+    background: #ff0000;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #ff0000;
+    transition: 0.3s;
+}
+
+.youtube-subscribe:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}

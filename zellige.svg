@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#eee9d9"/>
+
+  <!-- أشكال سوداء وزرقاء -->
+  <path d="M0 0H55L70 25L55 55H0Z" fill="#171923"/>
+  <path d="M145 0H200V55L170 70L145 55Z" fill="#171923"/>
+  <path d="M0 145L25 130L55 145V200H0Z" fill="#2877b8"/>
+  <path d="M145 145L175 130L200 145V200H145Z" fill="#2877b8"/>
+
+  <!-- نجمة فيروزية -->
+  <path d="M100 12
+    L119 63 L170 44 L151 95
+    L200 100 L151 119 L170 170
+    L119 151 L100 200 L81 151
+    L30 170 L49 119 L0 100
+    L49 81 L30 30 L81 49Z"
+    fill="#269b91" stroke="#fffdf2" stroke-width="5"/>
+
+  <!-- نجمة ذهبية مركزية -->
+  <path d="M100 63 L113 87 L137 100
+    L113 113 L100 137 L87 113
+    L63 100 L87 87Z"
+    fill="#bd8b37" stroke="#fffdf2" stroke-width="5"/>
+
+  <!-- مضلعات سوداء -->
+  <path d="M28 65L42 53L57 65L57 85L42 97L28 85Z"
+    fill="#171923" stroke="#fffdf2" stroke-width="5"/>
+
+  <path d="M143 115L158 103L173 115L173 135L158 147L143 135Z"
+    fill="#171923" stroke="#fffdf2" stroke-width="5"/>
+
+  <!-- نجوم صغيرة -->
+  <g fill="#171923">
+    <path d="M100 0L105 12L100 24L95 12Z"/>
+    <path d="M0 100L12 95L24 100L12 105Z"/>
+    <path d="M200 100L188 95L176 100L188 105Z"/>
+    <path d="M100 200L105 188L100 176L95 188Z"/>
+  </g>
+
+  <!-- فواصل الزليج -->
+  <path d="M0 0L200 200 M200 0L0 200"
+    stroke="#fffdf2" stroke-width="5" fill="none"/>
+</svg>

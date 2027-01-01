@@ -6,7 +6,9 @@ let leaks = [];
 
 async function loadLeaks() {
     try {
-        const response = await fetch("./leaks.json?t=" + Date.now());
+        const response = await fetch("./leaks.json?t=" + Date.now(), {
+    cache: "no-store"
+});
 
         if (!response.ok) {
             throw new Error("تعذر تحميل التسريبات");

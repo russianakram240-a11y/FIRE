@@ -1,24 +1,12 @@
 const leaks = [
-    {
-        title: "تسريب سكن جديد",
-        description: "تصميم سكن جديد متداول وقد يظهر في أحد التحديثات القادمة.",
-        image: "https://placehold.co/600x350/07518b/ffffff?text=New+Skin"
-    },
-    {
-        title: "تسريب سلاح جديد",
-        description: "معلومات أولية عن تصميم سلاح جديد في Free Fire.",
-        image: "https://placehold.co/600x350/104a78/ffffff?text=New+Weapon"
-    },
-    {
-        title: "تسريب شخصية جديدة",
-        description: "تصميم شخصية محتملة ضمن المحتوى القادم.",
-        image: "https://placehold.co/600x350/087eaa/ffffff?text=New+Character"
-    },
-    {
-    title: "تسريب حدث جديد",
-    description: "حدث جديد محتمل في تحديث Free Fire القادم.",
-    image: "https://placehold.co/600x350/07518b/ffffff?text=New+Event"
+{
+    title: "تسريب سكن جديد 🔥",
+    description: "سكن جديد متوقع في Free Fire. تابع FIRE ZONE لمعرفة المزيد.",
+    image: "./images/new-skin.jpg"
 }
+   
+   
+   
 ];
 
 const container = document.getElementById("leaks-container");

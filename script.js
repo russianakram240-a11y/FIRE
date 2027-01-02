@@ -187,3 +187,40 @@ loadLeaks();
 setInterval(loadLeaks, 60000);
 
 console.log("FIRE ZONE Automatic System 🔥");
+// FIRE ZONE - Automatic App Update
+
+const APP_VERSION = "1.1.0";
+
+async function checkAppUpdate() {
+    try {
+        const response = await fetch(
+            "./version.json?t=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (
+            data.version &&
+            data.version !== APP_VERSION &&
+            !sessionStorage.getItem("fireUpdateShown")
+        ) {
+            sessionStorage.setItem("fireUpdateShown", "yes");
+
+            if (confirm("🔥 يوجد إصدار جديد من FIRE ZONE. هل تريد تحديث التطبيق الآن؟")) {
+                location.reload();
+            }
+        }
+
+    } catch (error) {
+        console.error("Update check failed:", error);
+    }
+}
+
+// فحص الإصدار عند فتح التطبيق
+checkAppUpdate();
+
+// إعادة الفحص كل دقيقة
+setInterval(checkAppUpdate, 60000);
